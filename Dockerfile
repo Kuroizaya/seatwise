@@ -13,4 +13,5 @@ RUN useradd --system --no-create-home seatwise
 USER seatwise
 ENV HOST=0.0.0.0 PORT=8080 STATIC_DIR=/app/out/static
 EXPOSE 8080
-CMD ["java", "-XX:MaxRAMPercentage=70", "-cp", "out", "dev.haytame.seatwise.Main"]
+# Sized for small free containers (256 MB): serial GC, modest heap, small thread stacks.
+CMD ["java", "-XX:+UseSerialGC", "-XX:MaxRAMPercentage=60", "-Xss512k", "-XX:TieredStopAtLevel=1", "-cp", "out", "dev.haytame.seatwise.Main"]

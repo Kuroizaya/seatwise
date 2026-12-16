@@ -50,7 +50,7 @@ Settings come from environment variables: `PORT` (default 8090), `HOST` (default
 ## Deploy
 
 `Dockerfile` builds the app, runs the tests during the build, and runs it as a non-root user on a JRE image.
-The live demo runs on Hugging Face Spaces, which builds that Dockerfile (the settings are in the block at the top of this README). `render.yaml` deploys the same image as a web service on Render.
+The live demo runs on Back4app Containers, which builds that Dockerfile. `render.yaml` deploys the same image as a web service on Render, and the block at the top of this README configures it for Hugging Face Spaces.
 
 State is kept in memory, so bookings reset when the server restarts. A real deployment would store holds and orders in a database such as PostgreSQL, with a unique constraint on (show, seat) as a second guard against double booking.
 

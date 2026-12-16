@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seatwise | live seat booking</title>
+  <meta name="description" content="Pick seats on a live map, hold them for five minutes and book. Java backend, live updates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="26" height="26"><span>Seatwise</span></a>
+    <nav class="tabs" aria-label="Views">
+      <button class="tab is-active" data-view="book" type="button">Book seats</button>
+      <button class="tab" data-view="office" type="button">Box office</button>
+    </nav>
+    <p class="live" id="live" title="People with this show open right now"><span class="dot"></span><span id="liveText">Connecting</span></p>
+  </header>
+
+  <main class="wrap">
+    <section class="shows" id="shows" aria-label="Shows"></section>
+
+    <section class="view" id="view-book">
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <h1 id="showTitle">Loading</h1>
+            <p class="muted" id="showMeta"></p>
+          </div>
+          <ul class="legend" aria-label="Legend">
+            <li><i class="sw free"></i>Free</li>
+            <li><i class="sw picked"></i>Your pick</li>
+            <li><i class="sw held"></i>Held</li>
+            <li><i class="sw sold"></i>Sold</li>
+          </ul>
+        </div>
+        <div class="hall">
+          <div class="stage">Stage</div>
+          <div class="map" id="map" role="grid" aria-label="Seat map"></div>
+          <ul class="tiers" id="tierKey"></ul>
+        </div>
+      </div>
+
+      <aside class="side" id="side">
+        <div class="panel" id="pickPanel">
+          <h2>Your seats</h2>
+          <p class="muted" id="pickHint">Click free seats on the map. Up to 8 at a time.</p>
+          <ul class="picked-list" id="pickList"></ul>
+          <div class="total"><span>Total</span><strong id="pickTotal">0 MAD</strong></div>
+          <button class="btn primary" id="holdBtn" type="button" disabled>Hold these seats</button>
+          <p class="fine">A hold keeps the seats for you for 5 minutes. Nobody else can take them meanwhile.</p>
+        </div>
+
+        <div class="panel" id="holdPanel" hidden>
+          <div class="timer"><span>Held for you</span><strong id="timer">5:00</strong></div>
+          <div class="bar"><i id="timerBar"></i></div>
+          <ul class="picked-list" id="holdList"></ul>
+          <div class="total"><span>Total</span><strong id="holdTotal"></strong></div>
+          <form id="checkoutForm" novalidate>
+            <label for="name">Name on the tickets</label>
+            <input id="name" name="name" autocomplete="off" maxlength="60" placeholder="First and last name" required>
+            <p class="field-error" id="nameError" role="alert"></p>
+            <button class="btn primary" type="submit" id="bookBtn">Confirm booking</button>
+          </form>
+          <button class="btn ghost" id="releaseBtn" type="button">Release seats</button>
+          <p class="fine">Demo only: no payment is taken. Use any name, not a real one.</p>
+        </div>
+
+        <div class="panel ticket" id="ticketPanel" hidden>
+          <p class="ticket-ok">Booked</p>
+          <h2 id="ticketShow"></h2>
+          <dl>
+            <div><dt>Booking code</dt><dd class="code" id="ticketCode"></dd></div>
+            <div><dt>Name</dt><dd id="ticketName"></dd></div>
+            <div><dt>Seats</dt><dd id="ticketSeats"></dd></div>
+            <div><dt>Total</dt><dd id="ticketTotal"></dd></div>
+          </dl>
+          <button class="btn ghost" id="againBtn" type="button">Book more seats</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="view" id="view-office" hidden>
+      <div class="kpis">
+        <div class="kpi"><span>Seats sold</span><strong id="kSold">0</strong><em id="kSoldOf"></em></div>
+        <div class="kpi"><span>Revenue</span><strong id="kRevenue">0</strong><em>MAD, all channels</em></div>
+        <div class="kpi"><span>Occupancy</span><strong id="kOcc">0%</strong><em id="kHeld"></em></div>
+        <div class="kpi"><span>Watching now</span><strong id="kViewers">0</strong><em>live connections</em></div>
+      </div>
+      <div class="office-grid">
+        <div class="panel">
+          <h2>Sales by tier</h2>
+          <div id="tierBars" class="tier-bars"></div>
+        </div>
+        <div class="panel">
+          <h2>Latest online bookings</h2>
+          <ul class="recent" id="recent"></ul>
+          <p class="fine">Names are shortened here, because this demo page is public.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Demo with invented shows. No payment is taken, and bookings reset when the server restarts.
+      Open this page in two tabs to watch seats change live.</p>
+    <p>Java 21 backend on the JDK's own HTTP server. <a href="https://haytame-portfolio.vercel.app/#project/seatwise">About this project</a></p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

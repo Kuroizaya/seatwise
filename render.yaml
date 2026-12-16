@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: seatwise
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: HOLD_SECONDS
+        value: "300"

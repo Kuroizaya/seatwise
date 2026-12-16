@@ -297,7 +297,7 @@ public final class ApiServer {
         h.set("Referrer-Policy", "strict-origin-when-cross-origin");
         h.set("Content-Security-Policy",
                 "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; "
-                        + "img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'");
+                        + "img-src 'self' data:; connect-src 'self'; frame-ancestors https://huggingface.co; base-uri 'none'");
     }
 
     private static void json(HttpExchange ex, int status, Object body) throws IOException {

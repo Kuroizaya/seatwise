@@ -26,7 +26,7 @@ The shows, the hall and the seeded box-office sales are invented. No payment is 
 - **Holds that expire.** A hold reserves up to 8 seats for 5 minutes. A timer on the server releases expired holds, and the page counts down from the server's clock rather than the browser's.
 - **No double booking.** Every change to a show's seats happens under one lock per show, so a hold is all-or-nothing. One test starts 64 threads racing for the same seat, over 20 rounds, and checks that exactly one wins each round.
 - **Live updates.** Server-Sent Events push the new seat map to every open page. If a seat you picked is taken by someone else, it leaves your selection and you are told.
-- **Box office view.** Seats sold, revenue, occupancy, sales by tier, live viewer count and the latest online bookings. Names are shortened there because the demo page is public.
+- **Box office view.** Seats sold, revenue, occupancy, sales by tier, live viewer count and the latest online bookings. Names are shortened there because the page needs no sign-in.
 - **Closing the tab gives the seats back** instead of locking them for five minutes.
 
 ## Run it
@@ -50,7 +50,7 @@ Settings come from environment variables: `PORT` (default 8090), `HOST` (default
 ## Deploy
 
 `Dockerfile` builds the app, runs the tests during the build, and runs it as a non-root user on a JRE image.
-The live demo runs on Back4app Containers, which builds that Dockerfile. `render.yaml` deploys the same image as a web service on Render, and the block at the top of this README configures it for Hugging Face Spaces.
+There is no hosted demo yet, so run it locally to try it. `render.yaml` describes the same image as a web service for Render, and the block at the top of this README does so for Hugging Face Spaces.
 
 State is kept in memory, so bookings reset when the server restarts. A real deployment would store holds and orders in a database such as PostgreSQL, with a unique constraint on (show, seat) as a second guard against double booking.
 
